@@ -1,0 +1,40 @@
+# Heimnetz Security Agent - Dependencies
+# For Synology NAS Docker Container
+
+# Web Framework
+flask==3.1.0
+flask-cors==5.0.0
+flask-socketio==5.4.1
+gevent==24.11.1
+gevent-websocket==0.10.1
+
+# Network Scanning
+scapy==2.6.1
+python-nmap==0.7.1
+netifaces==0.11.0
+psutil==6.1.0
+
+# Data Processing
+pandas==2.2.3
+numpy==2.2.1
+
+# Async & Scheduling
+apscheduler==3.10.4
+aiohttp==3.11.11
+
+# Database
+sqlite-utils==3.38
+
+# Notifications
+requests==2.32.3
+pushover==1.2
+
+# Security
+cryptography==44.0.0
+
+# Logging
+python-json-logger==3.2.1
+
+# Configuration
+pyyaml==6.0.2
+python-dotenv==1.0.1

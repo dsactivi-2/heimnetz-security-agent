@@ -1,0 +1,101 @@
+# Heimnetz Security Agent - Konfiguration
+# Für Synology NAS
+
+# Netzwerk-Einstellungen
+network:
+  # Dein Heimnetzwerk-Bereich (CIDR-Notation)
+  subnet: "192.168.1.0/24"
+  # Netzwerk-Interface (leer = automatisch erkennen)
+  interface: ""
+  # Bekannte/vertrauenswürdige Geräte (MAC-Adressen)
+  trusted_devices:
+    - mac: "AA:BB:CC:DD:EE:FF"
+      name: "Mein Laptop"
+    - mac: "11:22:33:44:55:66"
+      name: "Synology NAS"
+
+# Scan-Intervalle (in Sekunden)
+scanning:
+  # Netzwerk-Scan alle X Sekunden
+  network_interval: 60
+  # Port-Scan alle X Sekunden
+  port_scan_interval: 300
+  # Bandbreiten-Check alle X Sekunden
+  bandwidth_interval: 10
+  # Deep Scan (alle Ports) alle X Sekunden
+  deep_scan_interval: 3600
+
+# Intrusion Detection
+ids:
+  enabled: true
+  # Schwellenwerte für Alarme
+  thresholds:
+    # Neue Geräte sofort melden
+    new_device_alert: true
+    # Port-Scan-Erkennung (Anzahl Ports in X Sekunden)
+    port_scan_ports: 20
+    port_scan_window: 10
+    # ARP-Spoofing-Erkennung
+    arp_spoofing_detection: true
+    # Ungewöhnlicher Traffic (MB pro Minute)
+    unusual_traffic_mb: 500
+
+# Bandbreiten-Optimierung
+bandwidth:
+  enabled: true
+  # QoS-Empfehlungen aktivieren
+  qos_recommendations: true
+  # Bandbreiten-Fresser identifizieren
+  identify_bandwidth_hogs: true
+  # Top-N Geräte nach Bandbreite anzeigen
+  top_devices: 10
+
+# Alerting
+alerts:
+  # E-Mail-Benachrichtigung
+  email:
+    enabled: false
+    smtp_server: "smtp.gmail.com"
+    smtp_port: 587
+    username: ""
+    password: ""
+    recipient: ""
+  
+  # Pushover (Mobile Push)
+  pushover:
+    enabled: false
+    user_key: ""
+    api_token: ""
+  
+  # Webhook (z.B. Discord, Slack)
+  webhook:
+    enabled: false
+    url: ""
+  
+  # Lokale Benachrichtigung (immer aktiv)
+  local:
+    enabled: true
+    sound: true
+
+# Web-Dashboard
+dashboard:
+  host: "0.0.0.0"
+  port: 8080
+  # Passwort-Schutz
+  auth:
+    enabled: true
+    username: "admin"
+    # Ändere dieses Passwort!
+    password: "heimnetz-secure-2024"
+
+# Logging
+logging:
+  level: "INFO"
+  # Log-Dateien aufbewahren (Tage)
+  retention_days: 30
+  # Log-Pfad
+  path: "/data/logs"
+
+# Datenbank
+database:
+  path: "/data/security.db"

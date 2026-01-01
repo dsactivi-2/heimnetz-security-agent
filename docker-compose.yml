@@ -1,0 +1,64 @@
+# Heimnetz Security Agent - Docker Compose
+# Für einfache Installation auf Synology NAS
+
+version: '3.8'
+
+services:
+  security-agent:
+    build: .
+    image: heimnetz-security-agent:latest
+    container_name: heimnetz-security
+    hostname: security-agent
+    
+    # Network mode: host ist nötig für Netzwerk-Scanning
+    network_mode: host
+    
+    # Privileged für Netzwerk-Tools (arp-scan, tcpdump)
+    privileged: true
+    cap_add:
+      - NET_ADMIN
+      - NET_RAW
+    
+    # Volume mounts
+    volumes:
+      # Konfiguration
+      - ./config:/app/config:ro
+      # Persistente Daten (Logs, Datenbank)
+      - security-data:/data
+    
+    # Environment variables
+    environment:
+      - TZ=Europe/Berlin
+      - LOG_LEVEL=INFO
+    
+    # Resource limits
+    deploy:
+      resources:
+        limits:
+          cpus: '0.5'
+          memory: 256M
+        reservations:
+          cpus: '0.1'
+          memory: 128M
+    
+    # Restart policy
+    restart: unless-stopped
+    
+    # Health check
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/api/status"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+    
+    # Logging
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+volumes:
+  security-data:
+    driver: local
